@@ -1,0 +1,26 @@
+{
+    "name": "My Daily — Asisten Belajar Siswa",
+    "short_name": "My Daily",
+    "description": "Aplikasi produktivitas belajar untuk siswa SMA & SMK: dashboard harian, task & planner, jadwal pelajaran, workspace, dan AI study assistant.",
+    "start_url": "/dashboard",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#F7F6FC",
+    "theme_color": "#7C3AED",
+    "lang": "id",
+    "icons": [
+        {
+            "src": "/images/favicon.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/images/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}
