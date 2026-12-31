@@ -1,0 +1,11 @@
+/node_modules
+/vendor
+.env
+.env.*
+!.env.example
+/database/*.sqlite
+/storage/logs/*
+/storage/app/private/avatars/*
+/storage/app/private/workspace/*
+/storage/app/private/assistant/*
+/tests

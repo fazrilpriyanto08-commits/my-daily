@@ -50,16 +50,22 @@ class AiAssistantController extends Controller
 
         if ($request->hasFile('image')) {
             $file = $request->file('image');
-            $imagePath = $file->store('assistant/' . $user->id, 'local');
             $imageName = $file->getClientOriginalName();
             $imageMime = $file->getClientMimeType() ?: 'image/jpeg';
 
-            $rawBytes = Storage::disk('local')->get($imagePath);
-            if ($rawBytes !== null) {
+            // Read bytes directly from uploaded temp file (works reliably on serverless/Vercel too)
+            $rawBytes = @file_get_contents($file->getRealPath());
+            if ($rawBytes !== false) {
                 $imageData = [
                     'mime_type' => $imageMime,
                     'data' => base64_encode($rawBytes),
                 ];
+            }
+
+            try {
+                $imagePath = $file->store('assistant/' . $user->id, 'local');
+            } catch (\Throwable) {
+                $imagePath = null;
             }
 
             if ($messageText === '') {
